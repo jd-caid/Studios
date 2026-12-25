@@ -2,28 +2,30 @@
 interface Props {
   videoId?: string;        // Cloudflare Stream video ID
   youtubeId?: string;      // YouTube video ID (fallback)
+  cfCustomerCode?: string; // Cloudflare customer code
 }
 
-const { videoId, youtubeId } = Astro.props;
+const { videoId, youtubeId, cfCustomerCode } = Astro.props;
+const customerCode = cfCustomerCode || import.meta.env.PUBLIC_CF_CUSTOMER_CODE || 'XXXXX';
 ---
 
 <section class="hero">
   <div class="hero-bg">
-    {videoId ? (
-      <!-- Cloudflare Stream -->
+    {videoId && (
       <iframe
-        src={`https://customer-${import.meta.env.PUBLIC_CF_CUSTOMER_CODE || 'XXXXX'}.cloudflarestream.com/${videoId}/iframe?muted=true&autoplay=true&loop=true&controls=false&poster=none`}
+        src={`https://customer-${customerCode}.cloudflarestream.com/${videoId}/iframe?muted=true&autoplay=true&loop=true&controls=false`}
         allow="autoplay; fullscreen"
         frameborder="0"
       ></iframe>
-    ) : youtubeId ? (
-      <!-- YouTube fallback -->
+    )}
+    {!videoId && youtubeId && (
       <iframe
         src={`https://www.youtube.com/embed/${youtubeId}?autoplay=1&mute=1&loop=1&playlist=${youtubeId}&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1`}
         frameborder="0"
         allow="autoplay; encrypted-media"
       ></iframe>
-    ) : (
+    )}
+    {!videoId && !youtubeId && (
       <div class="placeholder"></div>
     )}
     <div class="overlay"></div>
