@@ -1,0 +1,5 @@
+# Keep big video files out of Git
+*.mp4
+*.mov
+*.mxf
+*.braw
