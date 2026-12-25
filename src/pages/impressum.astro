@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Base title="Impressum — JD.Caid">
+  <Header />
+  <main class="legal">
+    <h1>Impressum</h1>
+    
+    <section>
+      <p>
+        <strong>JD.Caid</strong><br />
+        [Dein Name]<br />
+        [Adresse]<br />
+        Schweiz
+      </p>
+    </section>
+
+    <section>
+      <h2>Kontakt</h2>
+      <p>E-Mail: [deine@email.ch]</p>
+    </section>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .legal {
+    min-height: 100vh;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 120px 24px 80px;
+  }
+
+  h1 {
+    font-size: 48px;
+    margin-bottom: 48px;
+  }
+
+  section {
+    margin-bottom: 32px;
+  }
+
+  h2 {
+    font-size: 16px;
+    font-family: var(--font-body);
+    font-weight: 600;
+    margin-bottom: 8px;
+    opacity: 0.5;
+  }
+
+  p {
+    line-height: 1.8;
+    opacity: 0.8;
+  }
+</style>
