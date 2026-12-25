@@ -1,0 +1,128 @@
+---
+
+---
+
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <h2>Let's Work</h2>
+    
+    <form class="contact-form" name="contact" method="POST" data-netlify="true">
+      <input type="hidden" name="form-name" value="contact" />
+      
+      <div class="form-row">
+        <input type="text" name="name" placeholder="Name" required />
+        <input type="email" name="email" placeholder="E-Mail" required />
+      </div>
+      
+      <textarea name="message" placeholder="Erzähl mir von deinem Projekt..." rows="4" required></textarea>
+      
+      <button type="submit">Absenden</button>
+    </form>
+
+    <div class="contact-links">
+      <a href="https://instagram.com/jd.caid" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://youtube.com" target="_blank" rel="noopener">YouTube</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact {
+    padding: 120px 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .contact-inner {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  h2 {
+    font-size: clamp(48px, 12vw, 96px);
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .form-row {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  input, textarea {
+    width: 100%;
+    padding: 16px 0;
+    font-family: inherit;
+    font-size: 16px;
+    color: var(--color-text);
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    outline: none;
+    transition: border-color 0.3s;
+  }
+
+  input::placeholder, textarea::placeholder {
+    color: var(--color-muted);
+  }
+
+  input:focus, textarea:focus {
+    border-color: var(--color-text);
+  }
+
+  textarea {
+    resize: none;
+    min-height: 120px;
+  }
+
+  button {
+    align-self: flex-start;
+    margin-top: 16px;
+    padding: 16px 48px;
+    font-family: var(--font-display);
+    font-size: 18px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-bg);
+    background: var(--color-text);
+    border: none;
+    cursor: pointer;
+    transition: transform 0.3s, background 0.3s;
+  }
+
+  button:hover {
+    transform: scale(1.02);
+    background: var(--color-accent);
+  }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 48px;
+    margin-top: 64px;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .contact-links a {
+    opacity: 0.5;
+    transition: opacity 0.3s;
+  }
+
+  .contact-links a:hover {
+    opacity: 1;
+  }
+
+  @media (min-width: 640px) {
+    .form-row {
+      flex-direction: row;
+    }
+  }
+</style>

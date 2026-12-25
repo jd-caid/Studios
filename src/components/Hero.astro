@@ -1,0 +1,131 @@
+---
+interface Props {
+  videoId?: string;        // Cloudflare Stream video ID
+  youtubeId?: string;      // YouTube video ID (fallback)
+}
+
+const { videoId, youtubeId } = Astro.props;
+---
+
+<section class="hero">
+  <div class="hero-bg">
+    {videoId ? (
+      <!-- Cloudflare Stream -->
+      <iframe
+        src={`https://customer-${import.meta.env.PUBLIC_CF_CUSTOMER_CODE || 'XXXXX'}.cloudflarestream.com/${videoId}/iframe?muted=true&autoplay=true&loop=true&controls=false&poster=none`}
+        allow="autoplay; fullscreen"
+        frameborder="0"
+      ></iframe>
+    ) : youtubeId ? (
+      <!-- YouTube fallback -->
+      <iframe
+        src={`https://www.youtube.com/embed/${youtubeId}?autoplay=1&mute=1&loop=1&playlist=${youtubeId}&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1`}
+        frameborder="0"
+        allow="autoplay; encrypted-media"
+      ></iframe>
+    ) : (
+      <div class="placeholder"></div>
+    )}
+    <div class="overlay"></div>
+  </div>
+  
+  <div class="hero-content">
+    <h1>Film &<br/>Foto</h1>
+    <p class="tagline">Skate. Musik. Snow. Vlogs.</p>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+  }
+
+  .hero-bg iframe,
+  .hero-bg .placeholder {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 177.78vh;
+    height: 100vh;
+    min-width: 100%;
+    min-height: 56.25vw;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .placeholder {
+    background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+  }
+
+  .overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(10, 10, 10, 0.3) 0%,
+      rgba(10, 10, 10, 0.5) 50%,
+      rgba(10, 10, 10, 0.9) 100%
+    );
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 0 24px;
+  }
+
+  h1 {
+    font-size: clamp(64px, 18vw, 180px);
+    margin-bottom: 16px;
+  }
+
+  .tagline {
+    font-size: clamp(14px, 2vw, 18px);
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    opacity: 0.7;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    opacity: 0.5;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 48px;
+    background: linear-gradient(to bottom, var(--color-text), transparent);
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.2); }
+  }
+</style>
