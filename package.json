@@ -1,10 +1,7 @@
 {
-  "name": "src",
+  "name": "jd-caid",
   "type": "module",
   "version": "0.0.1",
-  "engines": {
-    "node": ">=22.23.4"
-  },
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
@@ -12,6 +9,6 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^7.5.2"
+    "astro": "^5.0.0"
   }
 }
