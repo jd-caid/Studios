@@ -1,19 +1,27 @@
 ---
 interface Props {
-  videoId?: string; // YouTube video ID
+  videoId?: string;        // Cloudflare Stream video ID
+  youtubeId?: string;      // YouTube video ID (fallback)
 }
 
-const { videoId } = Astro.props;
+const { videoId, youtubeId } = Astro.props;
 ---
 
 <section class="hero">
   <div class="hero-bg">
     {videoId ? (
+      <!-- Cloudflare Stream -->
       <iframe
-        src={`https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&loop=1&playlist=${videoId}&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1`}
+        src={`https://customer-${import.meta.env.PUBLIC_CF_CUSTOMER_CODE || 'XXXXX'}.cloudflarestream.com/${videoId}/iframe?muted=true&autoplay=true&loop=true&controls=false&poster=none`}
+        allow="autoplay; fullscreen"
+        frameborder="0"
+      ></iframe>
+    ) : youtubeId ? (
+      <!-- YouTube fallback -->
+      <iframe
+        src={`https://www.youtube.com/embed/${youtubeId}?autoplay=1&mute=1&loop=1&playlist=${youtubeId}&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1`}
         frameborder="0"
         allow="autoplay; encrypted-media"
-        allowfullscreen
       ></iframe>
     ) : (
       <div class="placeholder"></div>
