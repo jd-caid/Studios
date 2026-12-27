@@ -3,17 +3,22 @@ interface Section {
   id: string;
   title: string;
   tagline: string;
-  videoSrc: string;
+  videoId?: string;      // Cloudflare Stream video ID
+  videoSrc?: string;     // Local fallback
   linkUrl: string;
   linkText: string;
 }
 
+const customerCode = import.meta.env.PUBLIC_CF_CUSTOMER_CODE || 'XXXXX';
+
+// Replace videoId with your Cloudflare Stream video IDs
 const sections: Section[] = [
   {
     id: 'sports',
     title: 'Sports',
     tagline: 'If it moves, we catch it.',
-    videoSrc: '/sidevideoSports.mp4',
+    videoId: '', // Add your Cloudflare Stream ID here
+    videoSrc: '/sidevideoSports.mp4', // Fallback
     linkUrl: '#', // Replace with YouTube/Insta link
     linkText: 'Watch the reel →',
   },
@@ -21,7 +26,8 @@ const sections: Section[] = [
     id: 'music',
     title: 'Music',
     tagline: 'Visuals that hit different.',
-    videoSrc: '/sidevideoSports.mp4', // Replace with music video
+    videoId: '', // Add your Cloudflare Stream ID here
+    videoSrc: '/sidevideoSports.mp4', // Fallback
     linkUrl: '#', // Replace with YouTube/Insta link
     linkText: 'See the vibes →',
   },
@@ -29,7 +35,8 @@ const sections: Section[] = [
     id: 'events',
     title: 'Events',
     tagline: 'Your chaos. Our footage.',
-    videoSrc: '/sidevideoSports.mp4', // Replace with events video
+    videoId: '', // Add your Cloudflare Stream ID here
+    videoSrc: '/sidevideoSports.mp4', // Fallback
     linkUrl: '#', // Replace with YouTube/Insta link
     linkText: 'Check the moments →',
   },
@@ -39,19 +46,28 @@ const sections: Section[] = [
 <section class="work">
   {sections.map((section, index) => (
     <div class={`video-section ${index === 0 ? 'first-section' : ''}`} id={section.id}>
-      <video
-        class="bg-video"
-        autoplay
-        muted
-        loop
-        playsinline
-        preload="metadata"
-        aria-hidden="true"
-      >
-        <source src={section.videoSrc} type="video/mp4" />
-      </video>
+      {section.videoId ? (
+        <iframe
+          class="bg-video-iframe"
+          src={`https://customer-${customerCode}.cloudflarestream.com/${section.videoId}/iframe?muted=true&autoplay=true&loop=true&controls=false`}
+          allow="autoplay; fullscreen"
+          frameborder="0"
+        ></iframe>
+      ) : (
+        <video
+          class="bg-video"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          aria-hidden="true"
+        >
+          <source src={section.videoSrc} type="video/mp4" />
+        </video>
+      )}
       
-      <!-- Top fade for first section -->
+      {/* Top fade for first section */}
       {index === 0 && <div class="top-fade"></div>}
       
       <div class="overlay"></div>
@@ -81,6 +97,20 @@ const sections: Section[] = [
     align-items: center;
     justify-content: center;
     overflow: hidden;
+  }
+
+  .bg-video-iframe {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 177.78vh;
+    height: 100vh;
+    min-width: 100%;
+    min-height: 56.25vw;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    border: none;
+    z-index: 0;
   }
 
   .bg-video {
