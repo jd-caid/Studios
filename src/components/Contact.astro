@@ -14,9 +14,9 @@
         <input type="email" name="email" placeholder="E-Mail" required />
       </div>
       
-      <textarea name="message" placeholder="Erzähl mir von deinem Projekt..." rows="4" required></textarea>
+      <textarea name="message" placeholder="Tell me about your project..." rows="4" required></textarea>
       
-      <button type="submit">Absenden</button>
+      <button type="submit">Send</button>
     </form>
 
     <div class="contact-links">
@@ -27,20 +27,23 @@
 </section>
 
 <style>
+  /* Mobile styles (default) */
   .contact {
-    padding: 120px 24px;
+    padding: clamp(60px, 10vw, 120px) clamp(16px, 5vw, 48px);
     border-top: 1px solid rgba(255, 255, 255, 0.1);
   }
 
   .contact-inner {
-    max-width: 600px;
+    width: 90%;
+    max-width: 500px;
     margin: 0 auto;
   }
 
   h2 {
-    font-size: clamp(48px, 12vw, 96px);
+    font-size: clamp(36px, 10vw, 96px);
     text-align: center;
-    margin-bottom: 48px;
+    margin-bottom: clamp(32px, 6vw, 48px);
+    line-height: 1;
   }
 
   .contact-form {
@@ -57,15 +60,17 @@
 
   input, textarea {
     width: 100%;
-    padding: 16px 0;
+    padding: 14px 0;
     font-family: inherit;
-    font-size: 16px;
+    font-size: clamp(14px, 2vw, 16px);
     color: var(--color-text);
     background: transparent;
     border: none;
     border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 0;
     outline: none;
     transition: border-color 0.3s;
+    -webkit-appearance: none;
   }
 
   input::placeholder, textarea::placeholder {
@@ -78,15 +83,15 @@
 
   textarea {
     resize: none;
-    min-height: 120px;
+    min-height: 100px;
   }
 
   button {
     align-self: flex-start;
     margin-top: 16px;
-    padding: 16px 48px;
+    padding: 14px 36px;
     font-family: var(--font-display);
-    font-size: 18px;
+    font-size: clamp(14px, 2vw, 18px);
     text-transform: uppercase;
     letter-spacing: 0.1em;
     color: var(--color-bg);
@@ -104,9 +109,9 @@
   .contact-links {
     display: flex;
     justify-content: center;
-    gap: 48px;
-    margin-top: 64px;
-    font-size: 14px;
+    gap: 32px;
+    margin-top: clamp(40px, 8vw, 64px);
+    font-size: clamp(12px, 2vw, 14px);
     text-transform: uppercase;
     letter-spacing: 0.1em;
   }
@@ -120,9 +125,38 @@
     opacity: 1;
   }
 
+  /* Tablet (640px and up) */
   @media (min-width: 640px) {
+    .contact-inner {
+      max-width: 550px;
+    }
+
     .form-row {
       flex-direction: row;
+      gap: 24px;
+    }
+
+    input, textarea {
+      padding: 16px 0;
+    }
+
+    textarea {
+      min-height: 120px;
+    }
+
+    button {
+      padding: 16px 48px;
+    }
+
+    .contact-links {
+      gap: 48px;
+    }
+  }
+
+  /* Desktop (1024px and up) */
+  @media (min-width: 1024px) {
+    .contact-inner {
+      max-width: 600px;
     }
   }
 </style>

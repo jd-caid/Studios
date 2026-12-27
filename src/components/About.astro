@@ -1,0 +1,140 @@
+---
+
+---
+
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="photo-container">
+      <div class="photo-placeholder">
+        <!-- Replace with: <img src="/about-photo.jpg" alt="JD.Caid" /> -->
+        <span>foto kommt</span>
+      </div>
+    </div>
+    <div class="text-container">
+      <h2>Who's this guy?</h2>
+      <p>
+        Just a dude with a camera who'd rather freeze at 5am for the perfect shot 
+        than sleep like a normal person. I've been told I have "an eye for it" — 
+        pretty sure they meant the dark circles from editing all night.
+      </p>
+      <p>
+        Based in Switzerland. Fueled by coffee and questionable life choices. 
+        If it skates, shreds, drops a beat, or goes absolutely mental at 2am — 
+        I'm probably already there filming it.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Mobile styles (default) */
+  .about {
+    padding: clamp(80px, 15vw, 160px) clamp(16px, 5vw, 48px);
+    background: var(--color-bg);
+  }
+
+  .about-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    width: 90%;
+    max-width: 1000px;
+    margin: 0 auto;
+    align-items: center;
+  }
+
+  .photo-container {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .photo-placeholder {
+    aspect-ratio: 3 / 4;
+    background: var(--color-surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: var(--color-muted);
+    text-transform: lowercase;
+    letter-spacing: 0.1em;
+  }
+
+  .photo-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .text-container {
+    text-align: center;
+  }
+
+  h2 {
+    font-family: var(--font-display);
+    font-size: clamp(32px, 8vw, 64px);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    margin-bottom: 24px;
+    line-height: 1;
+  }
+
+  p {
+    font-family: var(--font-body);
+    font-size: clamp(14px, 2.5vw, 18px);
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.8);
+    max-width: 500px;
+    margin: 0 auto 16px;
+  }
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Tablet (640px and up) */
+  @media (min-width: 640px) {
+    .about-inner {
+      flex-direction: row;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .photo-container {
+      flex-shrink: 0;
+      width: 280px;
+    }
+
+    .text-container {
+      text-align: left;
+    }
+
+    p {
+      margin-left: 0;
+      margin-right: 0;
+    }
+  }
+
+  /* Desktop (1024px and up) */
+  @media (min-width: 1024px) {
+    .about-inner {
+      gap: 80px;
+    }
+
+    .photo-container {
+      width: 320px;
+    }
+
+    h2 {
+      margin-bottom: 32px;
+    }
+  }
+
+  /* Large Desktop (1280px and up) */
+  @media (min-width: 1280px) {
+    .photo-container {
+      width: 360px;
+    }
+  }
+</style>

@@ -11,26 +11,32 @@ const customerCode = cfCustomerCode || import.meta.env.PUBLIC_CF_CUSTOMER_CODE |
 
 <section class="hero">
   <div class="hero-bg">
-    {videoId && (
-      <iframe
-        src={`https://customer-${customerCode}.cloudflarestream.com/${videoId}/iframe?muted=true&autoplay=true&loop=true&controls=false`}
-        allow="autoplay; fullscreen"
-        frameborder="0"
-      ></iframe>
-    )}
-    {!videoId && youtubeId && (
-      <iframe
-        src={`https://www.youtube.com/embed/${youtubeId}?autoplay=1&mute=1&loop=1&playlist=${youtubeId}&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1`}
-        frameborder="0"
-        allow="autoplay; encrypted-media"
-      ></iframe>
-    )}
-    {!videoId && !youtubeId && (
-      <video class="background-video" autoplay muted loop playsinline aria-hidden="true">
-        <source src="/BannerVideo.mp4" type="video/mp4" />
-      </video>
-    )}
+    <div class="snowflakes-layer"></div>
+    <div class="video-container">
+      {videoId && (
+        <iframe
+          src={`https://customer-${customerCode}.cloudflarestream.com/${videoId}/iframe?muted=true&autoplay=true&loop=true&controls=false`}
+          allow="autoplay; fullscreen"
+          frameborder="0"
+        ></iframe>
+      )}
+      {!videoId && youtubeId && (
+        <iframe
+          src={`https://www.youtube.com/embed/${youtubeId}?autoplay=1&mute=1&loop=1&playlist=${youtubeId}&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1`}
+          frameborder="0"
+          allow="autoplay; encrypted-media"
+        ></iframe>
+      )}
+      {!videoId && !youtubeId && (
+        <video class="background-video" autoplay muted loop playsinline aria-hidden="true">
+          <source src="/BannerVideo.mp4" type="video/mp4" />
+        </video>
+      )}
+    </div>
   </div>
+  
+  <!-- Bottom fade overlay -->
+  <div class="bottom-fade"></div>
   
   <div class="hero-content">
     <h1 class="hero-logo">
@@ -42,9 +48,11 @@ const customerCode = cfCustomerCode || import.meta.env.PUBLIC_CF_CUSTOMER_CODE |
 </section>
 
 <style>
+  /* Mobile styles (default) */
   .hero {
     position: relative;
     height: 100vh;
+    height: 100dvh;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -54,13 +62,43 @@ const customerCode = cfCustomerCode || import.meta.env.PUBLIC_CF_CUSTOMER_CODE |
   .hero-bg {
     position: absolute;
     inset: 0;
+  }
+
+  /* Snowflakes background layer */
+  .snowflakes-layer {
+    position: absolute;
+    inset: 0;
     background-image: url('/snowstorm-background.png');
     background-position: center;
     background-size: cover;
-    background-attachment: fixed;
+    background-attachment: scroll;
+    z-index: 0;
   }
 
-  .hero-bg iframe {
+  /* Video container with fade edges */
+  .video-container {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    -webkit-mask-image: radial-gradient(
+      ellipse 80% 70% at 50% 50%,
+      #000 0%,
+      #000 40%,
+      rgba(0, 0, 0, 0.6) 60%,
+      rgba(0, 0, 0, 0.2) 80%,
+      transparent 100%
+    );
+    mask-image: radial-gradient(
+      ellipse 80% 70% at 50% 50%,
+      #000 0%,
+      #000 40%,
+      rgba(0, 0, 0, 0.6) 60%,
+      rgba(0, 0, 0, 0.2) 80%,
+      transparent 100%
+    );
+  }
+
+  .video-container iframe {
     position: absolute;
     top: 50%;
     left: 50%;
@@ -70,26 +108,6 @@ const customerCode = cfCustomerCode || import.meta.env.PUBLIC_CF_CUSTOMER_CODE |
     min-height: 56.25vw;
     transform: translate(-50%, -50%);
     pointer-events: none;
-    -webkit-mask-image: linear-gradient(
-      to bottom,
-      transparent 0%,
-      #000 16%,
-      #000 46%,
-      rgba(0, 0, 0, 0.82) 62%,
-      rgba(0, 0, 0, 0.52) 78%,
-      rgba(0, 0, 0, 0.22) 90%,
-      transparent 100%
-    );
-    mask-image: linear-gradient(
-      to bottom,
-      transparent 0%,
-      #000 16%,
-      #000 46%,
-      rgba(0, 0, 0, 0.82) 62%,
-      rgba(0, 0, 0, 0.52) 78%,
-      rgba(0, 0, 0, 0.22) 90%,
-      transparent 100%
-    );
   }
 
   .background-video {
@@ -99,54 +117,55 @@ const customerCode = cfCustomerCode || import.meta.env.PUBLIC_CF_CUSTOMER_CODE |
     height: 100%;
     object-fit: cover;
     pointer-events: none;
-    -webkit-mask-image: linear-gradient(
+  }
+
+  /* Bottom fade - transitions hero into next section */
+  .bottom-fade {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 30vh;
+    background: linear-gradient(
       to bottom,
       transparent 0%,
-      #000 16%,
-      #000 46%,
-      rgba(0, 0, 0, 0.82) 62%,
-      rgba(0, 0, 0, 0.52) 78%,
-      rgba(0, 0, 0, 0.22) 90%,
-      transparent 100%
+      rgba(10, 10, 10, 0.3) 30%,
+      rgba(10, 10, 10, 0.7) 60%,
+      #0a0a0a 100%
     );
-    mask-image: linear-gradient(
-      to bottom,
-      transparent 0%,
-      #000 16%,
-      #000 46%,
-      rgba(0, 0, 0, 0.82) 62%,
-      rgba(0, 0, 0, 0.52) 78%,
-      rgba(0, 0, 0, 0.22) 90%,
-      transparent 100%
-    );
+    z-index: 2;
+    pointer-events: none;
   }
 
   .hero-content {
     position: relative;
-    z-index: 1;
+    z-index: 3;
     text-align: center;
-    padding: 0 24px;
+    padding: clamp(16px, 5vw, 48px);
+    width: 90%;
   }
 
   .hero-logo {
-    width: min(55vw, 680px);
-    margin: 0 auto 24px;
+    width: min(80vw, 400px);
+    margin: 0 auto 20px;
   }
 
   .hero-logo img {
     width: 100%;
+    height: auto;
+    display: block;
   }
 
   .tagline {
-    width: min(55vw, 680px);
+    width: min(80vw, 400px);
     margin-inline: auto;
-    font-size: clamp(14px, 2vw, 18px);
+    font-size: clamp(12px, 3vw, 18px);
     font-weight: 700;
     color: #000;
     text-transform: uppercase;
-    letter-spacing: 0.3em;
-    opacity: 1;
+    letter-spacing: 0.2em;
     text-align: justify;
+    line-height: 1.6;
   }
 
   .tagline::after {
@@ -156,11 +175,70 @@ const customerCode = cfCustomerCode || import.meta.env.PUBLIC_CF_CUSTOMER_CODE |
   }
 
   .tagline-secondary {
-    margin-top: 8px;
+    margin-top: 6px;
   }
 
-  .tagline:not(.tagline-secondary) {
-    letter-spacing: 0.4em;
+  /* Tablet (640px and up) */
+  @media (min-width: 640px) {
+    .snowflakes-layer {
+      background-attachment: fixed;
+    }
+
+    .video-container {
+      -webkit-mask-image: radial-gradient(
+        ellipse 70% 60% at 50% 50%,
+        #000 0%,
+        #000 30%,
+        rgba(0, 0, 0, 0.5) 55%,
+        rgba(0, 0, 0, 0.15) 75%,
+        transparent 100%
+      );
+      mask-image: radial-gradient(
+        ellipse 70% 60% at 50% 50%,
+        #000 0%,
+        #000 30%,
+        rgba(0, 0, 0, 0.5) 55%,
+        rgba(0, 0, 0, 0.15) 75%,
+        transparent 100%
+      );
+    }
+
+    .hero-logo {
+      width: min(60vw, 520px);
+      margin-bottom: 24px;
+    }
+
+    .tagline {
+      width: min(60vw, 520px);
+      letter-spacing: 0.3em;
+    }
+
+    .tagline-secondary {
+      margin-top: 8px;
+    }
   }
 
+  /* Desktop (1024px and up) */
+  @media (min-width: 1024px) {
+    .hero-logo {
+      width: min(55vw, 620px);
+    }
+
+    .tagline {
+      width: min(55vw, 620px);
+      letter-spacing: 0.35em;
+    }
+  }
+
+  /* Large Desktop (1280px and up) */
+  @media (min-width: 1280px) {
+    .hero-logo {
+      width: min(50vw, 680px);
+    }
+
+    .tagline {
+      width: min(50vw, 680px);
+      letter-spacing: 0.4em;
+    }
+  }
 </style>

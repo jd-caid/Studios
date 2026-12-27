@@ -1,255 +1,244 @@
-<section class="work" id="work">
-  <div class="work-grid">
-    <div class="services-row">
-      <div class="services-title">
-        <h3>MY SERVICE</h3>
+---
+interface Section {
+  id: string;
+  title: string;
+  tagline: string;
+  videoSrc: string;
+  linkUrl: string;
+  linkText: string;
+}
+
+const sections: Section[] = [
+  {
+    id: 'sports',
+    title: 'Sports',
+    tagline: 'If it moves, we catch it.',
+    videoSrc: '/sidevideoSports.mp4',
+    linkUrl: '#', // Replace with YouTube/Insta link
+    linkText: 'Watch the reel →',
+  },
+  {
+    id: 'music',
+    title: 'Music',
+    tagline: 'Visuals that hit different.',
+    videoSrc: '/sidevideoSports.mp4', // Replace with music video
+    linkUrl: '#', // Replace with YouTube/Insta link
+    linkText: 'See the vibes →',
+  },
+  {
+    id: 'events',
+    title: 'Events',
+    tagline: 'Your chaos. Our footage.',
+    videoSrc: '/sidevideoSports.mp4', // Replace with events video
+    linkUrl: '#', // Replace with YouTube/Insta link
+    linkText: 'Check the moments →',
+  },
+];
+---
+
+<section class="work">
+  {sections.map((section, index) => (
+    <div class={`video-section ${index === 0 ? 'first-section' : ''}`} id={section.id}>
+      <video
+        class="bg-video"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        aria-hidden="true"
+      >
+        <source src={section.videoSrc} type="video/mp4" />
+      </video>
+      
+      <!-- Top fade for first section -->
+      {index === 0 && <div class="top-fade"></div>}
+      
+      <div class="overlay"></div>
+      <div class="content">
+        <h2 class="section-title">{section.title}</h2>
+        <p class="tagline">{section.tagline}</p>
+        <a href={section.linkUrl} class="cta-link" target="_blank" rel="noopener">
+          {section.linkText}
+        </a>
       </div>
-      <p class="services-description">
-        I offer professional photography and videography, from capturing moments to final editing. Whether sports, music videos, or events and festivals, I create high-quality visual content that captures emotions and leaves a lasting impression.
-      </p>
     </div>
-    <div class="category-list">
-      <div class="sports-row">
-        <video class="sports-video" controls muted playsinline preload="metadata" aria-label="Sports video">
-          <source src="/sidevideoSports.mp4" type="video/mp4" />
-        </video>
-        <div class="category-text category-text-sports">
-          <h3>Sports</h3>
-        </div>
-      </div>
-      <div class="music-row">
-        <div class="category-text category-text-music">
-          <h3>Music</h3>
-        </div>
-        <video class="music-video" controls muted playsinline preload="metadata" aria-label="Music video">
-          <source src="/sidevideoSports.mp4" type="video/mp4" />
-        </video>
-      </div>
-      <div class="events-row">
-        <video class="events-video" controls muted playsinline preload="metadata" aria-label="Events video">
-          <source src="/sidevideoSports.mp4" type="video/mp4" />
-        </video>
-        <div class="category-text category-text-events">
-          <h3>Events</h3>
-        </div>
-      </div>
-    </div>
-  </div>
+  ))}
 </section>
 
 <style>
+  /* Mobile styles (default) */
   .work {
-    position: relative;
-    padding: 72px 24px 120px;
+    display: flex;
+    flex-direction: column;
   }
 
-  .work::before {
-    content: '';
+  .video-section {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .bg-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+    z-index: 0;
+  }
+
+  /* Top fade for first section - blends with hero */
+  .top-fade {
     position: absolute;
     top: 0;
-    right: 24px;
-    left: 24px;
-    height: clamp(72px, 10vw, 120px);
-    background-image: url('/snowstorm-background.png');
-    background-position: center;
-    background-size: cover;
-    background-attachment: fixed;
-    pointer-events: none;
+    left: 0;
+    right: 0;
+    height: 30vh;
+    background: linear-gradient(
+      to top,
+      transparent 0%,
+      rgba(10, 10, 10, 0.5) 40%,
+      rgba(10, 10, 10, 0.85) 70%,
+      #0a0a0a 100%
+    );
     z-index: 2;
-    -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 0%, transparent 100%);
+    pointer-events: none;
   }
 
-  .work-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 270px;
+  .overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.4) 0%,
+      rgba(0, 0, 0, 0.6) 50%,
+      rgba(0, 0, 0, 0.85) 100%
+    );
+    z-index: 1;
   }
 
-  .category-list {
-    --category-row-height: clamp(100px, 26vw, 150px);
-    display: grid;
-    grid-template-columns: 1fr;
-    row-gap: calc(var(--category-row-height) + 2px);
+  .content {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+    padding: clamp(16px, 5vw, 48px);
+    width: 90%;
+    max-width: 800px;
   }
 
-  .sports-row,
-  .events-row {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: center;
-    width: min(100%, 1100px);
-    margin-inline: auto;
-    gap: clamp(24px, 4vw, 56px);
-  }
-
-  .sports-video,
-  .events-video {
-    width: min(470px, 100%);
-    height: auto;
-    aspect-ratio: 47 / 30;
-    object-fit: cover;
-    justify-self: center;
-  }
-
-  .sports-row .category-text,
-  .events-row .category-text {
-    width: 100%;
-  }
-
-  .music-row {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: center;
-    width: min(100%, 1100px);
-    margin-inline: auto;
-    gap: clamp(24px, 4vw, 56px);
-  }
-
-  .music-row .category-text {
-    width: 100%;
-  }
-
-  .music-video {
-    width: min(470px, 100%);
-    height: auto;
-    aspect-ratio: 47 / 30;
-    object-fit: cover;
-    justify-self: center;
-  }
-
-  .services-row {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: stretch;
-    width: min(100%, 1100px);
-    margin-inline: auto;
-    gap: clamp(24px, 4vw, 56px);
-  }
-
-  .services-title {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    aspect-ratio: 3 / 1;
-    padding: 32px;
-  }
-
-  .services-description {
-    display: flex;
-    align-items: center;
-    justify-self: center;
-    width: min(470px, 100%);
-    max-width: none;
-    height: 300px;
-    margin: 0;
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(48px, 15vw, 180px);
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
     color: #fff;
+    line-height: 0.9;
+    margin-bottom: 16px;
+  }
+
+  .tagline {
     font-family: var(--font-body);
-    font-size: clamp(18px, 2.1vw, 22px);
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    line-height: 1.5;
-    text-align: justify;
+    font-size: clamp(16px, 4vw, 28px);
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.9);
+    letter-spacing: 0.02em;
+    margin-bottom: 32px;
+    line-height: 1.4;
   }
 
-  .category-text {
-    width: 50%;
-    min-height: var(--category-row-height);
-    justify-self: center;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  .cta-link {
+    display: inline-block;
+    font-family: var(--font-body);
+    font-size: clamp(12px, 3vw, 18px);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #fff;
+    padding: 14px 24px;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    transition: all 0.3s ease;
   }
 
-  .category-text-music {
-    justify-self: start;
-  }
-
-  .services-title {
-    justify-self: start;
-  }
-
-  h3 {
-    font-size: clamp(32px, 8vw, 72px);
-    color: #10232b;
-  }
-
-  .services-title h3,
-  .category-text h3 {
-    font-size: clamp(40px, 9vw, 84px);
+  .cta-link:hover {
+    background: #fff;
     color: #000;
-    letter-spacing: -0.02em;
-    white-space: nowrap;
+    border-color: #fff;
   }
 
-  .services-title h3 {
-    transform: scaleX(1.345) scaleY(3.57);
-    transform-origin: center center;
-  }
-
-  .category-text h3 {
-    transform: scaleX(0.82) scaleY(2.07);
-    transform-origin: center center;
-  }
-
-  .category-text-sports h3 {
-    transform: scaleX(2.125) scaleY(3.57);
-  }
-
-  .category-text-music h3 {
-    transform: scaleX(2.452) scaleY(3.57);
-  }
-
-  .category-text-events h3 {
-    transform: scaleX(2.215) scaleY(3.57);
-  }
-
-  @media (min-width: 768px) {
-    .work-grid {
-      grid-template-columns: 1fr;
+  /* Tablet (640px and up) */
+  @media (min-width: 640px) {
+    .section-title {
+      margin-bottom: 20px;
     }
 
-    .category-list {
-      --category-row-height: clamp(150px, 17vw, 180px);
+    .tagline {
+      margin-bottom: 36px;
     }
 
-    .category-text {
-      width: min(30vw, 450px);
+    .cta-link {
+      padding: 16px 32px;
+      letter-spacing: 0.12em;
     }
   }
 
-  @media (max-width: 767px) {
-    .services-row {
-      grid-template-columns: 1fr;
+  /* Desktop (1024px and up) */
+  @media (min-width: 1024px) {
+    .section-title {
+      margin-bottom: 24px;
     }
 
-    .services-title {
-      width: 50%;
+    .tagline {
+      margin-bottom: 40px;
     }
 
-    .sports-row {
-      grid-template-columns: 1fr;
+    .cta-link {
+      padding: 18px 40px;
     }
+  }
 
-    .sports-video {
-      justify-self: center;
+  /* Large Desktop (1280px and up) */
+  @media (min-width: 1280px) {
+    .content {
+      max-width: 1000px;
     }
+  }
 
-    .events-row {
-      grid-template-columns: 1fr;
+  /* Reduced motion preference */
+  @media (prefers-reduced-motion: reduce) {
+    .bg-video {
+      display: none;
     }
-
-    .events-video {
-      justify-self: center;
-    }
-
-    .music-row {
-      grid-template-columns: 1fr;
-    }
-
-    .music-video {
-      justify-self: center;
+    
+    .video-section {
+      background: #0a0a0a;
     }
   }
 </style>
+
+<script>
+  // Intersection Observer to pause/play videos when in/out of view
+  const videos = document.querySelectorAll<HTMLVideoElement>('.bg-video');
+  
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      const video = entry.target as HTMLVideoElement;
+      if (entry.isIntersecting) {
+        video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+    });
+  }, { threshold: 0.25 });
+
+  videos.forEach((video) => observer.observe(video));
+</script>
