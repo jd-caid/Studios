@@ -8,6 +8,8 @@ const {
   title = "JD.Caid — Film & Foto",
   description = "Videograf und Fotograf. Skate, Musik, Snow, Vlogs."
 } = Astro.props;
+
+const siteUrl = import.meta.env.SITE || 'https://jdcaid.ch';
 ---
 
 <!doctype html>
@@ -16,7 +18,16 @@ const {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#849eae" />
+    <meta name="theme-color" content="#0a0a0a" />
+    
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={siteUrl} />
+    <meta property="og:image" content={`${siteUrl}/og-image.jpg`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -24,6 +35,8 @@ const {
     <title>{title}</title>
   </head>
   <body>
+    <!-- Skip link for keyboard users -->
+    <a href="#main-content" class="skip-link">Skip to content</a>
     <slot />
   </body>
 </html>
