@@ -26,19 +26,18 @@ const customerCode = cfCustomerCode || import.meta.env.PUBLIC_CF_CUSTOMER_CODE |
       ></iframe>
     )}
     {!videoId && !youtubeId && (
-      <div class="placeholder"></div>
+      <video class="background-video" autoplay muted loop playsinline aria-hidden="true">
+        <source src="/BannerVideo.mp4" type="video/mp4" />
+      </video>
     )}
-    <div class="overlay"></div>
   </div>
   
   <div class="hero-content">
-    <h1>Film &<br/>Foto</h1>
-    <p class="tagline">Skate. Musik. Snow. Vlogs.</p>
-  </div>
-
-  <div class="scroll-hint">
-    <span>Scroll</span>
-    <div class="scroll-line"></div>
+    <h1 class="hero-logo">
+      <img src="/jd-caid-logo.png" alt="JD.CAÏD" />
+    </h1>
+    <p class="tagline">Photography. Videography. Editing.</p>
+    <p class="tagline tagline-secondary">Sports. Music. Events.</p>
   </div>
 </section>
 
@@ -55,10 +54,13 @@ const customerCode = cfCustomerCode || import.meta.env.PUBLIC_CF_CUSTOMER_CODE |
   .hero-bg {
     position: absolute;
     inset: 0;
+    background-image: url('/snowstorm-background.png');
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
   }
 
-  .hero-bg iframe,
-  .hero-bg .placeholder {
+  .hero-bg iframe {
     position: absolute;
     top: 50%;
     left: 50%;
@@ -68,20 +70,54 @@ const customerCode = cfCustomerCode || import.meta.env.PUBLIC_CF_CUSTOMER_CODE |
     min-height: 56.25vw;
     transform: translate(-50%, -50%);
     pointer-events: none;
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      #000 16%,
+      #000 46%,
+      rgba(0, 0, 0, 0.82) 62%,
+      rgba(0, 0, 0, 0.52) 78%,
+      rgba(0, 0, 0, 0.22) 90%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      #000 16%,
+      #000 46%,
+      rgba(0, 0, 0, 0.82) 62%,
+      rgba(0, 0, 0, 0.52) 78%,
+      rgba(0, 0, 0, 0.22) 90%,
+      transparent 100%
+    );
   }
 
-  .placeholder {
-    background: linear-gradient(135deg, #ff8fc7 0%, #ff69b4 100%);
-  }
-
-  .overlay {
+  .background-video {
     position: absolute;
     inset: 0;
-    background: linear-gradient(
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(
       to bottom,
-      rgba(255, 105, 180, 0.05) 0%,
-      rgba(255, 105, 180, 0.15) 50%,
-      rgba(216, 27, 96, 0.35) 100%
+      transparent 0%,
+      #000 16%,
+      #000 46%,
+      rgba(0, 0, 0, 0.82) 62%,
+      rgba(0, 0, 0, 0.52) 78%,
+      rgba(0, 0, 0, 0.22) 90%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      #000 16%,
+      #000 46%,
+      rgba(0, 0, 0, 0.82) 62%,
+      rgba(0, 0, 0, 0.52) 78%,
+      rgba(0, 0, 0, 0.22) 90%,
+      transparent 100%
     );
   }
 
@@ -92,42 +128,39 @@ const customerCode = cfCustomerCode || import.meta.env.PUBLIC_CF_CUSTOMER_CODE |
     padding: 0 24px;
   }
 
-  h1 {
-    font-size: clamp(64px, 18vw, 180px);
-    margin-bottom: 16px;
+  .hero-logo {
+    width: min(55vw, 680px);
+    margin: 0 auto 24px;
+  }
+
+  .hero-logo img {
+    width: 100%;
   }
 
   .tagline {
+    width: min(55vw, 680px);
+    margin-inline: auto;
     font-size: clamp(14px, 2vw, 18px);
+    font-weight: 700;
+    color: #000;
     text-transform: uppercase;
     letter-spacing: 0.3em;
-    opacity: 0.7;
+    opacity: 1;
+    text-align: justify;
   }
 
-  .scroll-hint {
-    position: absolute;
-    bottom: 32px;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.2em;
-    opacity: 0.5;
+  .tagline::after {
+    content: '';
+    display: inline-block;
+    width: 100%;
   }
 
-  .scroll-line {
-    width: 1px;
-    height: 48px;
-    background: linear-gradient(to bottom, var(--color-text), transparent);
-    animation: pulse 2s ease-in-out infinite;
+  .tagline-secondary {
+    margin-top: 8px;
   }
 
-  @keyframes pulse {
-    0%, 100% { opacity: 0.3; transform: scaleY(1); }
-    50% { opacity: 1; transform: scaleY(1.2); }
+  .tagline:not(.tagline-secondary) {
+    letter-spacing: 0.4em;
   }
+
 </style>

@@ -1,100 +1,255 @@
----
-const categories = [
-  { name: 'Skate', slug: 'skate' },
-  { name: 'Musik', slug: 'musik' },
-  { name: 'Snow', slug: 'snow' },
-  { name: 'Vlog', slug: 'vlog' },
-];
----
-
 <section class="work" id="work">
   <div class="work-grid">
-    {categories.map((cat) => (
-      <a href={`#${cat.slug}`} class="work-item">
-        <div class="work-image">
-          <div class="placeholder"></div>
+    <div class="services-row">
+      <div class="services-title">
+        <h3>MY SERVICE</h3>
+      </div>
+      <p class="services-description">
+        I offer professional photography and videography, from capturing moments to final editing. Whether sports, music videos, or events and festivals, I create high-quality visual content that captures emotions and leaves a lasting impression.
+      </p>
+    </div>
+    <div class="category-list">
+      <div class="sports-row">
+        <video class="sports-video" controls muted playsinline preload="metadata" aria-label="Sports video">
+          <source src="/sidevideoSports.mp4" type="video/mp4" />
+        </video>
+        <div class="category-text category-text-sports">
+          <h3>Sports</h3>
         </div>
-        <div class="work-info">
-          <h3>{cat.name}</h3>
-          <span class="arrow">→</span>
+      </div>
+      <div class="music-row">
+        <div class="category-text category-text-music">
+          <h3>Music</h3>
         </div>
-      </a>
-    ))}
+        <video class="music-video" controls muted playsinline preload="metadata" aria-label="Music video">
+          <source src="/sidevideoSports.mp4" type="video/mp4" />
+        </video>
+      </div>
+      <div class="events-row">
+        <video class="events-video" controls muted playsinline preload="metadata" aria-label="Events video">
+          <source src="/sidevideoSports.mp4" type="video/mp4" />
+        </video>
+        <div class="category-text category-text-events">
+          <h3>Events</h3>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
 <style>
   .work {
-    padding: 0 24px 120px;
+    position: relative;
+    padding: 72px 24px 120px;
+  }
+
+  .work::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 24px;
+    left: 24px;
+    height: clamp(72px, 10vw, 120px);
+    background-image: url('/snowstorm-background.png');
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
+    pointer-events: none;
+    z-index: 2;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, transparent 100%);
   }
 
   .work-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 2px;
+    gap: 270px;
   }
 
-  .work-item {
-    position: relative;
-    aspect-ratio: 16 / 9;
-    overflow: hidden;
-    cursor: pointer;
+  .category-list {
+    --category-row-height: clamp(100px, 26vw, 150px);
+    display: grid;
+    grid-template-columns: 1fr;
+    row-gap: calc(var(--category-row-height) + 2px);
   }
 
-  .work-image {
-    position: absolute;
-    inset: 0;
-    transition: transform 0.6s ease;
+  .sports-row,
+  .events-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    width: min(100%, 1100px);
+    margin-inline: auto;
+    gap: clamp(24px, 4vw, 56px);
   }
 
-  .work-item:hover .work-image {
-    transform: scale(1.05);
+  .sports-video,
+  .events-video {
+    width: min(470px, 100%);
+    height: auto;
+    aspect-ratio: 47 / 30;
+    object-fit: cover;
+    justify-self: center;
   }
 
-  .placeholder {
+  .sports-row .category-text,
+  .events-row .category-text {
     width: 100%;
-    height: 100%;
-    background: var(--color-surface);
   }
 
-  .work-info {
-    position: absolute;
-    inset: 0;
+  .music-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    width: min(100%, 1100px);
+    margin-inline: auto;
+    gap: clamp(24px, 4vw, 56px);
+  }
+
+  .music-row .category-text {
+    width: 100%;
+  }
+
+  .music-video {
+    width: min(470px, 100%);
+    height: auto;
+    aspect-ratio: 47 / 30;
+    object-fit: cover;
+    justify-self: center;
+  }
+
+  .services-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    width: min(100%, 1100px);
+    margin-inline: auto;
+    gap: clamp(24px, 4vw, 56px);
+  }
+
+  .services-title {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
+    width: 100%;
+    aspect-ratio: 3 / 1;
     padding: 32px;
-    background: rgba(255, 105, 180, 0.12);
-    transition: background 0.3s;
   }
 
-  .work-item:hover .work-info {
-    background: rgba(216, 27, 96, 0.22);
+  .services-description {
+    display: flex;
+    align-items: center;
+    justify-self: center;
+    width: min(470px, 100%);
+    max-width: none;
+    height: 300px;
+    margin: 0;
+    color: #fff;
+    font-family: var(--font-body);
+    font-size: clamp(18px, 2.1vw, 22px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.5;
+    text-align: justify;
+  }
+
+  .category-text {
+    width: 50%;
+    min-height: var(--category-row-height);
+    justify-self: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .category-text-music {
+    justify-self: start;
+  }
+
+  .services-title {
+    justify-self: start;
   }
 
   h3 {
     font-size: clamp(32px, 8vw, 72px);
+    color: #10232b;
   }
 
-  .arrow {
-    font-size: 32px;
-    opacity: 0;
-    transform: translateX(-20px);
-    transition: all 0.3s;
+  .services-title h3,
+  .category-text h3 {
+    font-size: clamp(40px, 9vw, 84px);
+    color: #000;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
   }
 
-  .work-item:hover .arrow {
-    opacity: 1;
-    transform: translateX(0);
+  .services-title h3 {
+    transform: scaleX(1.345) scaleY(3.57);
+    transform-origin: center center;
+  }
+
+  .category-text h3 {
+    transform: scaleX(0.82) scaleY(2.07);
+    transform-origin: center center;
+  }
+
+  .category-text-sports h3 {
+    transform: scaleX(2.125) scaleY(3.57);
+  }
+
+  .category-text-music h3 {
+    transform: scaleX(2.452) scaleY(3.57);
+  }
+
+  .category-text-events h3 {
+    transform: scaleX(2.215) scaleY(3.57);
   }
 
   @media (min-width: 768px) {
     .work-grid {
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: 1fr;
     }
 
-    .work-item {
-      aspect-ratio: 4 / 3;
+    .category-list {
+      --category-row-height: clamp(150px, 17vw, 180px);
+    }
+
+    .category-text {
+      width: min(30vw, 450px);
+    }
+  }
+
+  @media (max-width: 767px) {
+    .services-row {
+      grid-template-columns: 1fr;
+    }
+
+    .services-title {
+      width: 50%;
+    }
+
+    .sports-row {
+      grid-template-columns: 1fr;
+    }
+
+    .sports-video {
+      justify-self: center;
+    }
+
+    .events-row {
+      grid-template-columns: 1fr;
+    }
+
+    .events-video {
+      justify-self: center;
+    }
+
+    .music-row {
+      grid-template-columns: 1fr;
+    }
+
+    .music-video {
+      justify-self: center;
     }
   }
 </style>
